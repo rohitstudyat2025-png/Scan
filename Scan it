@@ -1,0 +1,16 @@
+import qrcode
+from datetime import datetime
+
+name = input("Enter the student name: ")
+batch = input("Enter the batch name: ")
+
+data = f"{name}|{batch}"
+
+qr = qrcode.make(data)
+qr.save(f"{name}_QR.png")
+
+print("QR Code generated successfully!")
+print("Generated at:",
+      datetime.now().strftime("%d-%m-%Y %I:%M:%S %p"))
+
+qr.show()
